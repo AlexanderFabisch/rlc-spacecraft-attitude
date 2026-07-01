@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Deep Reinforcement Learning for Spacecraft Attitude Control During Atmospheric Re-Entry">
+  <meta name="description" content="We apply deep reinforcement learning to spacecraft attitude control during hypersonic re-entry. Hybrid PID+RL controllers track the angle of attack better and are more robust than the industry-standard baseline.">
+  <meta name="keywords" content="reinforcement learning, attitude control, spacecraft re-entry, hybrid control, dynamics randomization, out-of-distribution generalization, MR.Q, aerospace, robotics">
+  <meta name="author" content="Alexander Fabisch, Melvin Laux, Mariela De Lucas Álvarez, Edoardo Caroselli, Julian Theis">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DFKI Robotics Innovation Center">
+  <meta property="og:title" content="Deep Reinforcement Learning for Spacecraft Attitude Control During Atmospheric Re-Entry">
+  <meta property="og:description" content="Hybrid PID+RL controllers track the angle of attack better and are more robust than the industry-standard baseline during hypersonic re-entry.">
+  <!-- TODO: Replace with your actual website URL once the GitHub Pages repo is created -->
+  <meta property="og:url" content="https://AlexanderFabisch.github.io/">
+  <meta property="og:image" content="https://AlexanderFabisch.github.io/rlc-spacecraft-attitude/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sketch of the hypersonic re-entry vehicle with angle of attack, sideslip, and bank angle">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Reinforcement Learning">
+  <meta property="article:tag" content="Attitude Control">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deep Reinforcement Learning for Spacecraft Attitude Control During Atmospheric Re-Entry">
+  <meta name="twitter:description" content="Hybrid PID+RL controllers track the angle of attack better and are more robust than the industry-standard baseline during hypersonic re-entry.">
+  <meta name="twitter:image" content="static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="Sketch of the hypersonic re-entry vehicle">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Deep Reinforcement Learning for Spacecraft Attitude Control During Atmospheric Re-Entry">
+  <meta name="citation_author" content="Fabisch, Alexander">
+  <meta name="citation_author" content="Laux, Melvin">
+  <meta name="citation_author" content="De Lucas Álvarez, Mariela">
+  <meta name="citation_author" content="Caroselli, Edoardo">
+  <meta name="citation_author" content="Theis, Julian">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Reinforcement Learning Conference (RLC)">
+  <meta name="citation_journal_title" content="Reinforcement Learning Journal">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+
+  <title>Deep RL for Spacecraft Attitude Control During Atmospheric Re-Entry</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="static/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="static/images/apple-touch-icon.png">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Deep Reinforcement Learning for Spacecraft Attitude Control During Atmospheric Re-Entry",
+    "description": "We apply deep reinforcement learning to spacecraft attitude control during hypersonic re-entry. Hybrid PID+RL controllers track the angle of attack better and are more robust than the industry-standard baseline.",
+    "author": [
+      { "@type": "Person", "name": "Alexander Fabisch", "affiliation": { "@type": "Organization", "name": "DFKI GmbH" } },
+      { "@type": "Person", "name": "Melvin Laux", "affiliation": { "@type": "Organization", "name": "DFKI GmbH" } },
+      { "@type": "Person", "name": "Mariela De Lucas Álvarez", "affiliation": { "@type": "Organization", "name": "DFKI GmbH" } },
+      { "@type": "Person", "name": "Edoardo Caroselli", "affiliation": { "@type": "Organization", "name": "Airbus Defence and Space GmbH" } },
+      { "@type": "Person", "name": "Julian Theis", "affiliation": { "@type": "Organization", "name": "Airbus Defence and Space GmbH" } }
+    ],
+    "datePublished": "2026",
+    "publisher": { "@type": "Organization", "name": "Reinforcement Learning Journal" },
+    "image": "static/images/social_preview.png",
+    "keywords": ["reinforcement learning", "attitude control", "spacecraft re-entry", "hybrid control", "out-of-distribution generalization"],
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Deep Reinforcement Learning for Spacecraft Attitude Control During Atmospheric Re-Entry</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://robotik.dfki-bremen.de/de/ueber-uns/mitarbeiter/person/alfa02" target="_blank">Alexander Fabisch</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://robotik.dfki-bremen.de/de/ueber-uns/mitarbeiter/person/mela01" target="_blank">Melvin Laux</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://robotik.dfki-bremen.de/de/ueber-uns/mitarbeiter/person/made06" target="_blank">Mariela De Lucas Álvarez</a><sup>1</sup>,</span>
+              <span class="author-block">
+                Edoardo Caroselli<sup>2</sup>,</span>
+              <span class="author-block">
+                Julian Theis<sup>2</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Robotics Innovation Center, German Research Center for Artificial Intelligence (DFKI GmbH), Germany</span><br>
+              <span class="author-block"><sup>2</sup>Airbus Defence and Space GmbH, Germany</span><br>
+              <span class="author-block" style="margin-top: 0.5rem; display: inline-block;"><strong>Reinforcement Learning Conference (RLC) 2026</strong></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- Paper PDF (Reinforcement Learning Journal). TODO: replace with the final RLJ PDF URL once available. -->
+                <span class="link-block">
+                  <a href="#" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper (RLJ)</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2606.31291" target="_blank"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                <span>arXiv</span>
+              </a>
+            </span>
+
+            <!-- Code: RL algorithm implementations (rl-blox). The simulation model is proprietary and not public. -->
+            <span class="link-block">
+              <a href="https://github.com/mlaux1/rl-blox" target="_blank"
+              class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span>Code (rl-blox)</span>
+            </a>
+          </span>
+
+          <!-- Poster -->
+          <!--<span class="link-block">
+            <a href="static/pdfs/poster.pdf" target="_blank"
+            class="external-link button is-normal is-rounded is-dark">
+            <span class="icon"><i class="fas fa-image"></i></span>
+            <span>Poster</span>
+          </a>
+	  </span>-->
+
+          <!-- Slides -->
+          <!--<span class="link-block">
+            <a href="static/pdfs/slides.pdf" target="_blank"
+            class="external-link button is-normal is-rounded is-dark">
+            <span class="icon"><i class="fas fa-chalkboard"></i></span>
+            <span>Slides</span>
+          </a>
+	  </span>-->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="static/images/reentry_vehicle.png" alt="Diagram of the hypersonic re-entry vehicle showing lift, drag, velocity, and gravitational force vectors, the body-fixed axes, and the angle of attack, sideslip angle, and bank angle." style="display:block; margin:0 auto; max-width:70%; height:auto;"/>
+      <h2 class="subtitle has-text-centered">
+        We control the attitude of a lifting-body vehicle during hypersonic re-entry, tracking the
+        commanded angle of attack <em>&alpha;</em> and bank angle <em>&mu;</em> while keeping the sideslip
+        angle <em>&beta;</em> small, using deep reinforcement learning combined with an
+        industry-standard PID controller.
+      </h2>
+    </div>
+  </div>
+</section>
+<!-- End teaser -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Deep reinforcement learning has the potential to solve attitude control problems more
+            adaptively, precisely, and robustly by handling nonlinear dynamics, uncertainties, and failure
+            cases more effectively than traditional attitude control approaches. We explore reinforcement
+            learning (RL) for attitude control in spacecraft re-entry. An industry-standard
+            proportional&ndash;integral&ndash;derivative controller with gain scheduling serves as a strong
+            baseline for model-free RL and hybrid controllers that combine these two approaches. We
+            formalize the application in the RL framework to apply continuous, off-policy RL. State-of-the-art
+            RL achieves comparable performance to traditional control approaches in this domain. However, its
+            out-of-distribution generalization is not sufficient. Hence, we use dynamics randomization to
+            introduce challenging task variations during training and enforce generalization in a predefined
+            operational envelope. Finally, we assess the best obtained RL-based controllers with
+            application-specific metrics to show superior performance in comparison to traditional
+            controllers in the operational envelope, that is, hybrid controllers are able to track the angle
+            of attack better and are more robust under variations of mass, inertia tensor, and flap actuator
+            bandwidth.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+<!-- Contributions -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <h2 class="title is-3 has-text-centered">Contributions</h2>
+        <div class="content has-text-justified">
+          <ol>
+            <li>
+              <strong>State-of-the-art deep RL for hypersonic attitude control.</strong>
+              We apply state-of-the-art deep reinforcement learning algorithms for continuous control to the
+              problem of attitude control during hypersonic re-entry of a spacecraft. This is a challenging
+              tracking problem that requires gain scheduling for changing atmospheric conditions. We design a
+              simple and effective reward function for attitude control and find that MR.Q excels without
+              task-specific tuning.
+            </li>
+            <li>
+              <strong>Hybrid control architectures.</strong>
+              Although the best learned controller performs better than the industry-standard baseline
+              controller under nominal conditions, we explore hybrid control architectures that combine the
+              baseline controller with reinforcement learning and compare these against pure reinforcement
+              learning to enhance out-of-distribution generalization. The hybrid design is inherently safer:
+              the PID controller acts as a verified baseline whose authority can bound the RL agent.
+            </li>
+            <li>
+              <strong>Robustness via dynamics randomization and task scheduling.</strong>
+              To improve robustness and generalization explicitly, we compare dynamics randomization and task
+              scheduling approaches for reinforcement learning in this attitude control problem and determine
+              the best training strategy. We find that the resulting policies considerably improve robustness
+              in comparison to the baseline controller.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End contributions -->
+
+
+<!-- Key insight callout -->
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-11">
+        <div style="border-left: 5px solid #2563eb; background: #f0f5ff; border-radius: 6px; padding: 1.25rem 1.5rem;">
+          <p style="text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: #2563eb; font-size: 0.8rem; margin-bottom: 0.5rem;">
+            Key Insights
+          </p>
+          <ul style="font-size: 1.15rem; line-height: 1.5; margin: 0; padding-left: 1.25rem; list-style: disc outside;">
+            <li>MR.Q generalizes to every variation seen during training (e.g., exploring actions).</li>
+            <li>It does not generalize out-of-distribution (OOD).</li>
+            <li>OOD generalization requires hybrid control: policy + domain-specific controller.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End key insight callout -->
+
+
+<!-- Results gallery 1: Nominal conditions -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Results Under Nominal Conditions</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <p class="has-text-centered" style="margin-bottom: 1.5rem;">
+            We first train and evaluate controllers on the nominal re-entry trajectory, where the vehicle
+            dynamics are fixed. State-of-the-art reinforcement learning matches and surpasses the
+            industry-standard baseline controller. We also test how these nominally trained controllers
+            generalize out-of-distribution to variations in the inertia tensor and flap actuator bandwidth
+            that they never saw during training.
+          </p>
+        </div>
+      </div>
+      <div id="nominal-carousel" class="carousel results-carousel">
+       <div class="item">
+        <img src="static/images/learning_curve.png" alt="Learning curves comparing RL algorithms against the baseline controller" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Learning curves: MR.Q reaches and surpasses the performance of the industry-standard baseline controller.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/probability_of_improvement.png" alt="Probability of improvement of RL controllers over the baseline" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Probability of improvement over the baseline controller, computed with rliable.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/learning_curve_architectures.png" alt="Learning curves comparing pure RL, additive hybrid, and gain-scheduling hybrid architectures" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Comparison of control architectures: pure RL, additive hybrid, and gain-scheduling hybrid control.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/tracking_angle_of_attack.png" alt="Angle of attack tracking trajectory" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Angle of attack tracking over a re-entry trajectory.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/tracking_sideslip_angle.png" alt="Sideslip angle tracking trajectory" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Sideslip angle tracking over a re-entry trajectory.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/tracking_bank_angle.png" alt="Bank angle tracking trajectory" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Bank angle tracking over a re-entry trajectory.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/inertia_variations.png" alt="Out-of-distribution performance under inertia tensor variations" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Out-of-distribution performance under inertia tensor variations, never seen during nominal training.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/attitude_variations.png" alt="Out-of-distribution performance under initial attitude variations" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Out-of-distribution performance under variations of the initial attitude, never seen during nominal training.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/actuation_variations.png" alt="Robustness under flap actuator bandwidth variations" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Out-of-distribution performance under variations of the flap actuator bandwidth.
+        </h2>
+      </div>
+  </div>
+</div>
+</div>
+</section>
+<!-- End results gallery 1 -->
+
+
+<!-- Results gallery 2: Domain randomization -->
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Results Under Domain Randomization</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <p class="has-text-centered" style="margin-bottom: 1.5rem;">
+            To improve robustness explicitly, we train with dynamics randomization, exposing the agent to a
+            wide range of dynamics parameters (mass, inertia tensor, flap actuator bandwidth, and initial
+            attitude) during training. The resulting controllers generalize across the operational envelope
+            and considerably improve robustness over the baseline. We also compare uniform dynamics
+            randomization against task-scheduling strategies.
+          </p>
+        </div>
+      </div>
+      <div id="dr-carousel" class="carousel results-carousel">
+       <div class="item">
+        <img src="static/images/dr_learning_curve.png" alt="Learning curves under dynamics randomization" loading="lazy" style="max-height: 440px; width: auto; display: block; margin: 0 auto;"/>
+        <h2 class="subtitle has-text-centered">
+          Learning curves with dynamics randomization (MR.Q). Lines show median performance over test contexts, shaded areas the full range of returns.
+        </h2>
+      </div>
+      <div class="item">
+        <img src="static/images/robustness_table.png" alt="Evaluation of the best controllers under domain randomization with domain-specific metrics" loading="lazy"/>
+        <h2 class="subtitle has-text-centered">
+          Evaluation of the best controllers over 100 test contexts: success rate and error percentiles of the angle of attack, sideslip, and bank angle. Both additive hybrid and pure RL controllers improve robustness over the baseline.
+        </h2>
+      </div>
+  </div>
+</div>
+</div>
+</section>
+<!-- End results gallery 2 -->
+
+
+<!-- Paper poster -->
+<!--<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title">Poster</h2>
+      <iframe src="static/pdfs/poster.pdf" width="100%" height="550">
+      </iframe>
+    </div>
+  </div>
+</section>-->
+<!--End paper poster -->
+
+
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@article{fabisch2026deeprl,
+  title   = {Deep Reinforcement Learning for Spacecraft Attitude Control During Atmospheric Re-Entry},
+  author  = {Fabisch, Alexander and Laux, Melvin and De Lucas {\'A}lvarez, Mariela and Caroselli, Edoardo and Theis, Julian},
+  journal = {Reinforcement Learning Journal},
+  year    = {2026}
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+  </html>
